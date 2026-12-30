@@ -1,14 +1,44 @@
 # QSO Party Calendar
 
-A calendar file with the 2027 state and provincial QSO parties. Import it once and all 62 operating sessions, from 48 contests, appear in your phone's calendar in your local time. Each event has the UTC times and, where available, a link to the contest's website.
+The state and provincial QSO parties, in your phone's calendar and in your local time. The 2027 calendar has 62 operating sessions from 48 contests. Each event has the UTC times and, where available, a link to the contest's website.
+
+## Subscribe (recommended)
+
+Subscribe once and your calendar updates by itself when a date changes.
+
+### iPhone, iPad or Mac
+
+Open the **[subscribe page](https://k5ptb.github.io/QSO-Party-Calendar/)** on your device, tap **Subscribe**, and confirm.
+
+If you use the Google Calendar app on your iPhone, follow the Android steps instead.
+
+### Android (Google Calendar)
+
+Google only lets you [add a subscription on a computer](https://support.google.com/calendar/answer/37100). You do it once, and it then shows up on your phone.
+
+1. On a computer, go to [calendar.google.com](https://calendar.google.com) and sign in with the Google account you use on your phone.
+2. On the left, next to **Other calendars**, click **+**, then **From URL**.
+3. Paste this address and click **Add calendar**:
+
+   ```
+   https://k5ptb.github.io/QSO-Party-Calendar/qso-parties.ics
+   ```
+
+**Not showing on your phone?** In the Google Calendar app, open the menu and check that "State QSO Parties" is ticked.
+
+Updates aren't instant. Your phone or Google decides when to check for changes, and it can take a day or more. To stop, unsubscribe from the calendar or delete it, and all its events go away.
+
+## One-time import
+
+Use this if you want your own copy of the events, or your calendar app can't subscribe. An imported copy **doesn't update by itself**.
 
 **[Download the calendar file](https://github.com/K5PTB/QSO-Party-Calendar/releases/latest/download/2027-State-QSO-Parties.ics)**
 
-## Before you start
+### Before you import
 
 Put these events in a new calendar of their own, not your main one. You can then hide them, or delete them all at once when a new version comes out. The steps below show how.
 
-## iPhone
+### iPhone import
 
 1. Open the **Calendar** app, open the list of calendars, and tap **Add Calendar**. Name it "QSO Parties".
 2. Open this page in **Safari** and tap the download link above. If Safari asks, tap **Download**.
@@ -17,7 +47,7 @@ Put these events in a new calendar of their own, not your main one. You can then
 
 **No "Add All" button?** In the Files app, touch and hold the file, tap **Share**, and email it to yourself. Open that email in Apple's **Mail** app and tap the attachment. The button should be there.
 
-## Android (Google Calendar)
+### Android import (Google Calendar)
 
 The Google Calendar app can't import a file, so [Google says to do this step on a computer](https://support.google.com/calendar/answer/37118). The events then show up on your phone.
 
@@ -31,9 +61,9 @@ The Google Calendar app can't import a file, so [Google says to do this step on 
 
 **Not showing on your phone?** In the Google Calendar app, open the menu and check that "QSO Parties" is ticked. If it is, open **Settings**, tap "QSO Parties", and turn on **Sync**.
 
-## Getting an updated version
+### Updating an imported copy
 
-Imported events don't update by themselves. New versions are posted on the [Releases page](https://github.com/K5PTB/QSO-Party-Calendar/releases), numbered 2027-1, 2027-2, and so on. To update, delete your "QSO Parties" calendar and import the new file into a fresh one, so you don't end up with duplicates.
+New versions are on the [Releases page](https://github.com/K5PTB/QSO-Party-Calendar/releases), numbered 2027-1, 2027-2, and so on. Delete your "QSO Parties" calendar and import the new file into a fresh one, so you don't end up with duplicates.
 
 ## Good to know
 

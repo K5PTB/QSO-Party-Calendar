@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QSO Party Calendar</title>
+<meta name="description" content="Subscribe to the state and provincial QSO parties in your phone's calendar.">
+<style>
+  :root { color-scheme: light dark; --bg:#fbfbf9; --fg:#1c2126; --dim:#56606a; --line:#d9dcd8; --box:#fff; --accent:#0b5cad; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181c; --fg:#e8eaec; --dim:#a3adb6; --line:#333b43; --box:#1c2227; --accent:#7ab8f5; --on:#0d1a26; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:40rem; margin:0 auto; padding:2.5rem 1.25rem 3rem; }
+  h1 { font-size:2rem; line-height:1.15; margin:0 0 .75rem; text-wrap:balance; }
+  h2 { font-size:1.25rem; margin:2.25rem 0 .5rem; padding-top:1.5rem; border-top:1px solid var(--line); }
+  p, ol, ul { margin:0 0 1rem; } ol, ul { padding-left:1.4rem; } li { margin:.35rem 0; }
+  a { color:var(--accent); }
+  .button { display:inline-block; font:inherit; font-weight:600; padding:.7rem 1.2rem; border:0; border-radius:.5rem; background:var(--accent); color:var(--on); text-decoration:none; cursor:pointer; }
+  .button:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .address { display:block; margin:.5rem 0 .75rem; padding:.7rem .8rem; background:var(--box); border:1px solid var(--line); border-radius:.5rem; font:.9rem/1.4 ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere; user-select:all; -webkit-user-select:all; }
+  .dim { color:var(--dim); font-size:.95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>QSO Party Calendar</h1>
+  <p>Subscribe once, and the state and provincial QSO parties appear in your phone's calendar in your local time. When a date changes, your calendar updates by itself.</p>
+  <p class="dim">Current version: <span id="version">none</span></p>
+
+  <h2>iPhone, iPad or Mac</h2>
+  <p><a class="button" href="webcal://k5ptb.github.io/QSO-Party-Calendar/qso-parties.ics">Subscribe</a></p>
+  <p>Tap the button, then confirm that you want to subscribe.</p>
+  <p class="dim">If nothing happens, open the Calendar app, go to the list of calendars, tap <b>Add Calendar</b>, then <b>Add Subscription Calendar</b>, and paste the address below. If you use the Google Calendar app on your iPhone, follow the Android steps instead.</p>
+
+  <h2>Android (Google Calendar)</h2>
+  <p>Google only lets you add a subscription on a computer. You do it once, and it then shows up on your phone.</p>
+  <ol>
+    <li>On a computer, copy this address:
+      <code class="address" id="address">https://k5ptb.github.io/QSO-Party-Calendar/qso-parties.ics</code>
+      <button class="button" id="copy" type="button">Copy address</button>
+    </li>
+    <li>Go to <a href="https://calendar.google.com">calendar.google.com</a> and sign in with the Google account you use on your phone.</li>
+    <li>On the left, next to <b>Other calendars</b>, click <b>+</b>, then <b>From URL</b>.</li>
+    <li>Paste the address and click <b>Add calendar</b>.</li>
+  </ol>
+  <p class="dim">Not showing on your phone? In the Google Calendar app, open the menu and check that "State QSO Parties" is ticked.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>Changes aren't instant. Your phone or Google decides when to check for updates, and it can take a day or more.</li>
+    <li>Sponsors sometimes change dates and times, so check the contest's own website before you operate. Most events include a link.</li>
+    <li>To stop, unsubscribe from the calendar or delete it. All its events go away with it.</li>
+  </ul>
+  <p class="dim">Dates come from the <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTav3mnE240lRPPs1RRySJ2QRPJsgq3-ZKCYRAgfLZmwS5uAU_CTh03Mw94LFzafiZeOSwqEscAyI9x/pubhtml?gid=771161833&amp;single=true">2027 State QSO Party Calendar</a> linked from <a href="https://stateqsoparty.com">stateqsoparty.com</a>. Prefer a one-time import? <a href="https://github.com/K5PTB/QSO-Party-Calendar#one-time-import">Download the file</a>.</p>
+</main>
+<script>
+  const button = document.getElementById("copy"), address = document.getElementById("address");
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      button.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(address);
+      button.textContent = "Selected: now copy it";
+    }
+    setTimeout(() => { button.textContent = "Copy address"; }, 2500);
+  });
+</script>
+</body>
+</html>
